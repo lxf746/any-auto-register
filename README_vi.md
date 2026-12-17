@@ -465,7 +465,7 @@ Tìm mã nhóm trong QQ để tham gia. Báo bug và yêu cầu tính năng vui 
 <tr>
 <td width="220" align="center">
 <a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing" target="_blank">
-<img src="assets/sponsors/flewip.png" alt="FlewIP" width="180" />
+<img src="assets/flewip.png" alt="FlewIP" width="180" />
 </a>
 </td>
 <td>
