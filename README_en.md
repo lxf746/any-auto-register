@@ -462,6 +462,17 @@ Search the group ID inside QQ. For bugs and feature requests, please use [Issues
 <a href="https://www.rapidproxy.io/?ref=lxf"><b>Free trial →</b></a>
 </td>
 </tr>
+<tr>
+<td width="220" align="center">
+<a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing" target="_blank">
+<img src="assets/flewip.png" alt="FlewIP" width="180" />
+</a>
+</td>
+<td>
+<b><a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing">FlewIP.com</a></b> — 🔥 Residential $0.18/GB (100TB) | $0.20/GB (50TB) | US ISP From $2/IP/Month<br/>
+<a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing"><b>Visit now →</b></a>
+</td>
+</tr>
 </table>
 
 ## License
