@@ -466,6 +466,17 @@ docker compose build --no-cache && docker compose up -d
 <a href="https://www.rapidproxy.io/?ref=lxf"><b>免费试用 →</b></a>
 </td>
 </tr>
+<tr>
+<td width="220" align="center">
+<a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing" target="_blank">
+<img src="assets/flewip.png" alt="FlewIP" width="180" />
+</a>
+</td>
+<td>
+<b><a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing">FlewIP.com</a></b> — 🔥 住宅代理低至 $0.18/GB (100TB) | $0.20/GB (50TB) | 美国 ISP 静态代理 $2/IP/月起。<br/>
+<a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing"><b>立即访问 →</b></a>
+</td>
+</tr>
 </table>
 
 ## License
