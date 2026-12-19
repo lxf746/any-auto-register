@@ -452,18 +452,6 @@ Tìm mã nhóm trong QQ để tham gia. Báo bug và yêu cầu tính năng vui 
 <table>
 <tr>
 <td width="220" align="center">
-<a href="https://www.rapidproxy.io/?ref=lxf" target="_blank">
-<img src="https://www.rapidproxy.io/static/rapidproxy/images/rapid_logo_700.png" alt="RapidProxy" width="180" />
-</a>
-</td>
-<td>
-<b><a href="https://www.rapidproxy.io/?ref=lxf">RapidProxy</a></b> — Proxy dân cư chất lượng cao, xoay IP thông minh, tỷ lệ bị chặn thấp, lưu lượng không hết hạn, hỗ trợ thu thập dữ liệu mạnh mẽ.<br/>
-90M+ IP dân cư thực · 200+ quốc gia / khu vực · 99.9% uptime · &lt;0.5s phản hồi.<br/>
-<a href="https://www.rapidproxy.io/?ref=lxf"><b>Dùng thử miễn phí →</b></a>
-</td>
-</tr>
-<tr>
-<td width="220" align="center">
 <a href="https://flewip.com/?utm_source=fanlixing&utm_medium=referral&utm_campaign=fanlixing" target="_blank">
 <img src="assets/flewip.png" alt="FlewIP" width="180" />
 </a>
