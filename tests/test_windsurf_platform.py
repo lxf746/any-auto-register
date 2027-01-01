@@ -6,6 +6,7 @@ from core.base_platform import Account, RegisterConfig
 from infrastructure.provider_settings_repository import ProviderSettingsRepository
 from providers.captcha.local_solver import LocalSolverCaptcha
 from platforms.windsurf.plugin import WindsurfPlatform
+from platforms.windsurf.browser_register import WindsurfBrowserApi
 from platforms.windsurf.browser_register import WindsurfBrowserRegister
 from platforms.windsurf.browser_register import WindsurfStripeCheckoutBrowser
 from platforms.windsurf.browser_register import _extract_stripe_redirect_url
@@ -524,3 +525,88 @@ def test_windsurf_browser_split_name_sanitizes_non_letters():
     assert WindsurfBrowserRegister._split_name("SyptKGB1") == ("Syptkgb", "User")
     assert WindsurfBrowserRegister._split_name("a1b2 c3d4") == ("Ab", "Cd")
     assert WindsurfBrowserRegister._split_name("1234") == ("Windsurf", "User")
+
+
+def _post_auth_response_body() -> bytes:
+    return b"".join([
+        _field_string(1, "devin-session-token$session"),
+        _field_string(3, "auth1_result"),
+        _field_string(4, "account-123"),
+        _field_string(5, "org-456"),
+    ])
+
+
+def test_windsurf_client_post_auth_sends_auth1_token_header(monkeypatch):
+    captured: dict[str, object] = {}
+    response_body = _post_auth_response_body()
+    client = WindsurfClient(log_fn=lambda message: None)
+
+    def _fake_post(url, *, data=None, headers=None, timeout=None, **kwargs):
+        captured["url"] = url
+        captured["data"] = data
+        captured["headers"] = headers or {}
+        return SimpleNamespace(status_code=200, content=response_body, text="")
+
+    monkeypatch.setattr(client.s, "post", _fake_post)
+
+    result = client.post_auth("auth-token-123")
+
+    assert captured["url"].endswith("/WindsurfPostAuth")
+    assert captured["headers"].get("x-devin-auth1-token") == "auth-token-123"
+    assert captured["data"] == _field_string(1, "auth-token-123")
+    assert result["session_token"] == "devin-session-token$session"
+    assert result["account_id"] == "account-123"
+
+
+def test_windsurf_browser_api_post_auth_sends_auth1_token_header():
+    captured: dict[str, object] = {}
+    response_body = _post_auth_response_body()
+
+    class FakeResponse:
+        status = 200
+
+        def body(self):
+            return response_body
+
+        def text(self):
+            return ""
+
+    class FakeRequest:
+        def post(self, url, *, headers=None, data=None, **kwargs):
+            captured["url"] = url
+            captured["headers"] = headers or {}
+            captured["data"] = data
+            return FakeResponse()
+
+    api = WindsurfBrowserApi(SimpleNamespace(request=FakeRequest()), log_fn=lambda message: None)
+
+    result = api.post_auth("auth-token-123")
+
+    assert captured["url"].endswith("/WindsurfPostAuth")
+    assert captured["headers"].get("x-devin-auth1-token") == "auth-token-123"
+    assert captured["data"] == _field_string(1, "auth-token-123")
+    assert result["session_token"] == "devin-session-token$session"
+
+
+def test_windsurf_browser_api_proto_post_omits_auth1_header_when_unset():
+    captured: dict[str, object] = {}
+
+    class FakeResponse:
+        status = 200
+
+        def body(self):
+            return b""
+
+        def text(self):
+            return ""
+
+    class FakeRequest:
+        def post(self, url, *, headers=None, data=None, **kwargs):
+            captured["headers"] = headers or {}
+            return FakeResponse()
+
+    api = WindsurfBrowserApi(SimpleNamespace(request=FakeRequest()), log_fn=lambda message: None)
+
+    api.check_user_login_method("user@example.com")
+
+    assert "x-devin-auth1-token" not in captured["headers"]
