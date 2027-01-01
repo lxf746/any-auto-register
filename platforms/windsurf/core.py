@@ -538,6 +538,7 @@ class WindsurfClient:
         content = self._proto_post(
             "WindsurfPostAuth",
             _field_string(1, auth_token),
+            auth1_token=auth_token,
             referer="/account/register",
         )
         data = parse_post_auth_response(content)
